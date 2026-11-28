@@ -13,6 +13,29 @@ Build a reusable, provider-agnostic **music metadata, statistics, and discovery 
 3. Keep changes small and scoped; document assumptions and unresolved provider limitations.
 4. Obtain explicit approval before creating or switching to a new feature branch. Use pull requests for substantive changes. Do not directly modify `main` unless explicitly instructed.
 
+## Track every development branch in Linear
+
+- Every feature, fix, or other task-specific development branch must have a
+  corresponding Linear issue in the appropriate project. Search for an existing
+  issue first; create one if none exists and the task scope is clear.
+- Before creating an approved branch or starting work on an existing branch,
+  record the repository name, exact branch name, objective, and acceptance
+  criteria in its Linear issue. Link the pull request when available.
+- Maintain exactly one Linear task per task-specific development branch by
+  default. Track additional work within that issue's checklist rather than
+  creating separate tasks for the same branch. Any exception requires explicit
+  user approval and a documented rationale in the affected Linear issues.
+  Multiple branches may support one issue when their repository and branch
+  references are explicitly recorded.
+- Keep implementation progress, blockers, validation evidence, and branch
+  retirement or merge status current at meaningful milestones. Mark Done only
+  after verification and user approval.
+- This tracking requirement does not authorize creating or switching branches.
+  Obtain explicit user approval first. Long-lived default branches are not
+  separate tasks; track substantive work on them in the relevant Linear issue.
+- If Linear is unavailable, report the missing tracking information at handoff
+  and reconcile it when access returns. Do not invent issue identifiers.
+
 ## Architecture
 
 - Use a `src/musicforge/` Python package layout when implementation begins.
