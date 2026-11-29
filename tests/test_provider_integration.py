@@ -44,15 +44,9 @@ def test_lookup_keeps_recording_identity_and_track_totals_separate(
 
     async def scenario() -> None:
         async with (
-            httpx.AsyncClient(
-                transport=httpx.MockTransport(musicbrainz_response)
-            ) as mb_client,
-            httpx.AsyncClient(
-                transport=httpx.MockTransport(lastfm_response)
-            ) as lf_client,
-            MusicBrainzAdapter(
-                contact="dev@example.org", client=mb_client, min_interval=0
-            ) as mb,
+            httpx.AsyncClient(transport=httpx.MockTransport(musicbrainz_response)) as mb_client,
+            httpx.AsyncClient(transport=httpx.MockTransport(lastfm_response)) as lf_client,
+            MusicBrainzAdapter(contact="dev@example.org", client=mb_client, min_interval=0) as mb,
             LastFmAdapter(api_key="test-key", client=lf_client) as lf,
         ):
             result = await identify_and_enrich(mb, lf, "Collective Soul", "Burn")
@@ -69,9 +63,7 @@ def test_lookup_keeps_recording_identity_and_track_totals_separate(
                 (100, "listeners"),
                 (250, "scrobbles"),
             ]
-            assert all(
-                stat.subject.namespace == "lastfm:track" for stat in result.statistics
-            )
+            assert all(stat.subject.namespace == "lastfm:track" for stat in result.statistics)
         else:
             assert result.statistics == ()
             assert result.statistics_error is not None

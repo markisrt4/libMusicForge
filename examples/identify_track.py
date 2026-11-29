@@ -34,9 +34,7 @@ async def run(artist: str, title: str, contact: str, api_key: str) -> None:
     print(f"MusicBrainz candidates for {artist} - {title}:")
     for recording, detail in zip(result.candidates, details, strict=True):
         enriched = detail.recording if detail is not None else recording
-        ids = ", ".join(
-            f"{item.namespace}={item.value}" for item in enriched.identifiers
-        )
+        ids = ", ".join(f"{item.namespace}={item.value}" for item in enriched.identifiers)
         credits = ", ".join(a.name for a in enriched.artists) or "unknown artist"
         duration = (
             f"{enriched.duration_ms // 60000}:{(enriched.duration_ms // 1000) % 60:02d}"
@@ -47,16 +45,12 @@ async def run(artist: str, title: str, contact: str, api_key: str) -> None:
         print(f"    {ids}")
         if detail is not None:
             for release in detail.releases[:5]:
-                print(
-                    f"    Release: {release.title} ({release.date or 'date unknown'})"
-                )
+                print(f"    Release: {release.title} ({release.date or 'date unknown'})")
             if len(detail.releases) > 5:
                 print(f"    ... and {len(detail.releases) - 5} more releases")
     if result.metadata_error:
         print(f"MusicBrainz unavailable: {result.metadata_error}")
-    print(
-        "Candidate recordings are not automatically ranked or classified as live/remastered."
-    )
+    print("Candidate recordings are not automatically ranked or classified as live/remastered.")
     print("Last.fm artist/title statistics (not assigned to a specific recording):")
     for stat in result.statistics:
         print(f"  {stat.metric}: {stat.value:,} {stat.unit}")

@@ -123,10 +123,7 @@ class MusicBrainzAdapter:
                     response.raise_for_status()
                     payload = response.json()
                 except httpx.HTTPStatusError as exc:
-                    if (
-                        exc.response.status_code in _RETRYABLE
-                        and attempt < self._max_retries
-                    ):
+                    if exc.response.status_code in _RETRYABLE and attempt < self._max_retries:
                         delay = min(2.0 * (2**attempt), 15.0)
                         retry_after = exc.response.headers.get("Retry-After")
                         if retry_after:
@@ -143,19 +140,12 @@ class MusicBrainzAdapter:
                                     pass
                         await asyncio.sleep(max(0.0, min(delay, 60.0)))
                         continue
-                    raise MusicBrainzError(
-                        f"MusicBrainz HTTP {exc.response.status_code}"
-                    ) from exc
+                    raise MusicBrainzError(f"MusicBrainz HTTP {exc.response.status_code}") from exc
                 except (httpx.TransportError, ValueError) as exc:
-                    if (
-                        isinstance(exc, httpx.TransportError)
-                        and attempt < self._max_retries
-                    ):
+                    if isinstance(exc, httpx.TransportError) and attempt < self._max_retries:
                         await asyncio.sleep(min(2.0 * (2**attempt), 15.0))
                         continue
-                    raise MusicBrainzError(
-                        f"MusicBrainz request failed: {exc}"
-                    ) from exc
+                    raise MusicBrainzError(f"MusicBrainz request failed: {exc}") from exc
                 if not isinstance(payload, dict):
                     raise MusicBrainzError("MusicBrainz returned a non-object response")
                 return payload
@@ -179,9 +169,7 @@ class MusicBrainzAdapter:
             if isinstance(item, dict) and item.get("title")
         ]
 
-    async def get_recording_details(
-        self, identifier: Identifier
-    ) -> "RecordingDetails | None":
+    async def get_recording_details(self, identifier: Identifier) -> "RecordingDetails | None":
         """! @brief Fetch release context for a specific MusicBrainz recording.
 
         @param self Current instance.
@@ -217,9 +205,7 @@ class MusicBrainzAdapter:
         """
         _validate(identifier, "recording")
         try:
-            data = await self._get(
-                f"recording/{identifier.value}", {"inc": "artist-credits"}
-            )
+            data = await self._get(f"recording/{identifier.value}", {"inc": "artist-credits"})
         except MusicBrainzError as exc:
             if _is_not_found(exc):
                 return None
@@ -306,9 +292,7 @@ def _recording(data: dict[str, Any]) -> Recording:
     return Recording(
         title=str(data.get("title", "")),
         artists=_artists(data.get("artist-credit", [])),
-        identifiers=(Identifier("musicbrainz:recording", str(identifier)),)
-        if identifier
-        else (),
+        identifiers=(Identifier("musicbrainz:recording", str(identifier)),) if identifier else (),
         duration_ms=duration
         if isinstance(duration, int) and not isinstance(duration, bool)
         else None,

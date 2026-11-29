@@ -109,9 +109,7 @@ def run(screen: curses.window, path: Path, fft_size: int, play: bool) -> None:
                         if playback:
                             player_command("stop")
                             player_command("play")
-                        status = (
-                            f"Volume: {volume}% (FFplay restarts on volume changes)"
-                        )
+                        status = f"Volume: {volume}% (FFplay restarts on volume changes)"
                 if key in (ord("r"), ord("R")):
                     if playback:
                         player_command("stop")
@@ -142,9 +140,7 @@ def run(screen: curses.window, path: Path, fft_size: int, play: bool) -> None:
                 height, columns = screen.getmaxyx()
                 screen.erase()
 
-                def line(
-                    y: int, value: str, height: int = height, columns: int = columns
-                ) -> None:
+                def line(y: int, value: str, height: int = height, columns: int = columns) -> None:
                     if 0 <= y < height and columns > 1:
                         try:
                             screen.addnstr(y, 0, value, columns - 1)
@@ -192,8 +188,7 @@ def run(screen: curses.window, path: Path, fft_size: int, play: bool) -> None:
                             )
                             if columns >= 48
                             else "".join(
-                                "#" if value >= threshold else " "
-                                for value in spectrum[:usable]
+                                "#" if value >= threshold else " " for value in spectrum[:usable]
                             ),
                         )
                 if height < 22:

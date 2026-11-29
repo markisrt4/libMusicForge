@@ -151,9 +151,7 @@ class MusicAnalyzer(MusicAnalyzerIf):
             percussion=self._percussion(gated_magnitude, frequencies),
             sample_rate_hz=sample_rate_hz,
             fft_size=self.fft_size,
-            spectrum_dbfs=tuple(
-                float(v) for v in 20 * np.log10(np.maximum(magnitude, 1e-6))
-            ),
+            spectrum_dbfs=tuple(float(v) for v in 20 * np.log10(np.maximum(magnitude, 1e-6))),
             spectrum_hz=tuple(float(v) for v in frequencies),
         )
 
@@ -161,11 +159,7 @@ class MusicAnalyzer(MusicAnalyzerIf):
         """Estimate onsets via positive spectral flux, not tempo or instrument identity."""
         previous = self._previous_magnitude
         self._previous_magnitude = magnitude.copy()
-        flux = (
-            0.0
-            if previous is None
-            else float(np.sum(np.maximum(magnitude - previous, 0.0)))
-        )
+        flux = 0.0 if previous is None else float(np.sum(np.maximum(magnitude - previous, 0.0)))
         energy = float(np.sum(magnitude))
         relative = flux / max(energy, 1e-6)
         self._beat_age += duration_s
