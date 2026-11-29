@@ -32,7 +32,7 @@ async def run(artist: str, title: str, contact: str, api_key: str) -> None:
                 print(f"  Recording details unavailable for {identifier.value}: {exc}")
                 details.append(None)
     print(f"MusicBrainz candidates for {artist} - {title}:")
-    for recording, detail in zip(result.candidates, details):
+    for recording, detail in zip(result.candidates, details, strict=True):
         enriched = detail.recording if detail is not None else recording
         ids = ", ".join(
             f"{item.namespace}={item.value}" for item in enriched.identifiers
