@@ -21,6 +21,12 @@ flowchart LR
     Analyze --> State["Spectrum and activity state"]
 ```
 
+<div class="forge-diagram-legend">
+
+**Legend:** Boxes represent application components, provider contracts or external services. Arrows represent dependencies or data flow.
+
+</div>
+
 | Entry point | Responsibility |
 | --- | --- |
 | `musicforge.MusicForge` | Search configured metadata providers and return typed recordings. |
