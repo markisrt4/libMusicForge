@@ -117,9 +117,7 @@ class MusicBrainzNameResolver:
             evidence: list[str] = []
             if recording.title.casefold() == track.title.casefold():
                 evidence.append("exact_title")
-            if any(
-                a.name.casefold() == track.artist.casefold() for a in recording.artists
-            ):
+            if any(a.name.casefold() == track.artist.casefold() for a in recording.artists):
                 evidence.append("exact_artist_credit")
             delta = None
             if track.duration_ms is not None and recording.duration_ms is not None:

@@ -38,9 +38,7 @@ class Statistics:
 
 
 def test_retains_candidates_without_false_identity() -> None:
-    result = asyncio.run(
-        identify_and_enrich(Metadata(), Statistics(), "Collective Soul", "Burn")
-    )
+    result = asyncio.run(identify_and_enrich(Metadata(), Statistics(), "Collective Soul", "Burn"))
     assert len(result.candidates) == 2
     assert result.statistics[0].value == 7002
     assert result.verified_recording_match is False

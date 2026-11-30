@@ -19,9 +19,7 @@ from musicforge.analysis import MusicAnalyzer
 
 def decode_pcm(data: bytes, width: int, channels: int) -> np.ndarray:
     if width == 1:
-        samples = (
-            np.frombuffer(data, dtype=np.uint8).astype(np.float32) - 128.0
-        ) / 128.0
+        samples = (np.frombuffer(data, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
     elif width == 2:
         samples = np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768.0
     elif width == 3:
@@ -49,9 +47,7 @@ def analyze_wav(path: Path, fft_size: int, interval: float) -> None:
     totals = {key: 0.0 for key in ("bass", "mid", "treble", "kick", "snare", "cymbal")}
     with wave.open(str(path), "rb") as wav:
         if wav.getcomptype() != "NONE":
-            raise ValueError(
-                "Compressed WAV is unsupported; convert to integer PCM WAV"
-            )
+            raise ValueError("Compressed WAV is unsupported; convert to integer PCM WAV")
         rate, channels, width, count = (
             wav.getframerate(),
             wav.getnchannels(),
@@ -62,9 +58,7 @@ def analyze_wav(path: Path, fft_size: int, interval: float) -> None:
             raise ValueError("Invalid WAV format")
         duration = count / rate
         print(f"File: {path}")
-        print(
-            f"Format: {rate} Hz, {channels} channel(s), {width * 8}-bit PCM, {duration:.2f} s"
-        )
+        print(f"Format: {rate} Hz, {channels} channel(s), {width * 8}-bit PCM, {duration:.2f} s")
         print(f"Analysis: FFT={fft_size}, block={fft_size / rate * 1000:.1f} ms")
         next_report = interval
         while True:
@@ -78,9 +72,7 @@ def analyze_wav(path: Path, fft_size: int, interval: float) -> None:
             frames += 1
             peak_level = max(peak_level, state.level)
             max_beat = max(max_beat, state.beat)
-            if state.beat > 0.35 and (
-                previous_beat <= 0.35 or state.beat > previous_beat * 1.6
-            ):
+            if state.beat > 0.35 and (previous_beat <= 0.35 or state.beat > previous_beat * 1.6):
                 beat_onsets += 1
             previous_beat = state.beat
             for key in ("bass", "mid", "treble"):
@@ -89,9 +81,7 @@ def analyze_wav(path: Path, fft_size: int, interval: float) -> None:
                 totals[key] += getattr(state.percussion, key)
             elapsed_audio = min(frames * fft_size / rate, duration)
             if interval > 0 and elapsed_audio >= next_report:
-                dominant = max(
-                    ("bass", "mid", "treble"), key=lambda key: getattr(state, key)
-                )
+                dominant = max(("bass", "mid", "treble"), key=lambda key: getattr(state, key))
                 print(
                     f"{elapsed_audio:7.2f}s level={state.level:.2f} beat={state.beat:.2f} "
                     f"kick={state.percussion.kick:.2f} snare={state.percussion.snare:.2f} "
@@ -116,9 +106,7 @@ def analyze_wav(path: Path, fft_size: int, interval: float) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "wav", type=Path, help="Path to an uncompressed integer PCM WAV file"
-    )
+    parser.add_argument("wav", type=Path, help="Path to an uncompressed integer PCM WAV file")
     parser.add_argument(
         "--fft-size",
         type=int,

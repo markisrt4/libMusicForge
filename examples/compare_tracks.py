@@ -39,9 +39,7 @@ def main() -> None:
         default="listeners",
         help="Comparison order (default: listeners)",
     )
-    parser.add_argument(
-        "--ascending", action="store_true", help="Sort smallest values first"
-    )
+    parser.add_argument("--ascending", action="store_true", help="Sort smallest values first")
     args = parser.parse_args()
     api_key = os.environ.get("LASTFM_API_KEY")
     if not api_key:

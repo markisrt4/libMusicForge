@@ -72,9 +72,7 @@ def test_password_and_ack() -> None:
 def test_missing_tags_and_bad_duration() -> None:
     track, _ = asyncio.run(scenario(song="Title: Burn\nduration: bad\n"))
     assert track is None
-    track, _ = asyncio.run(
-        scenario(song="Title: Burn\nArtist: Collective Soul\nduration: bad\n")
-    )
+    track, _ = asyncio.run(scenario(song="Title: Burn\nArtist: Collective Soul\nduration: bad\n"))
     assert track.duration_ms is None
 
 

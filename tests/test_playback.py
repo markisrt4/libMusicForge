@@ -10,12 +10,8 @@ class Search:
     async def search_recordings(self, artist: str, title: str) -> list[Recording]:
         assert (artist, title) == ("Collective Soul", "Burn")
         return [
-            Recording(
-                title="Burn", artists=(Artist("Collective Soul"),), duration_ms=215000
-            ),
-            Recording(
-                title="Burn", artists=(Artist("Collective Soul"),), duration_ms=245000
-            ),
+            Recording(title="Burn", artists=(Artist("Collective Soul"),), duration_ms=215000),
+            Recording(title="Burn", artists=(Artist("Collective Soul"),), duration_ms=245000),
         ]
 
 
@@ -45,9 +41,7 @@ def test_identity_validation() -> None:
     with pytest.raises(ValueError):
         TrackIdentity(source="mpd", artist="", title="Burn")
     with pytest.raises(ValueError):
-        TrackIdentity(
-            source="mpd", artist="Collective Soul", title="Burn", duration_ms=-1
-        )
+        TrackIdentity(source="mpd", artist="Collective Soul", title="Burn", duration_ms=-1)
 
 
 def test_missing_duration_does_not_invent_match() -> None:

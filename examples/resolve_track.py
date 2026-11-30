@@ -9,9 +9,7 @@ from musicforge.providers.musicbrainz import MusicBrainzAdapter
 
 
 async def run(source: str, artist: str, title: str, duration_ms: int | None) -> None:
-    track = TrackIdentity(
-        source=source, artist=artist, title=title, duration_ms=duration_ms
-    )
+    track = TrackIdentity(source=source, artist=artist, title=title, duration_ms=duration_ms)
     async with MusicBrainzAdapter(contact=os.environ["MUSICBRAINZ_CONTACT"]) as mb:
         result = await MusicBrainzNameResolver(mb).resolve(track)
     for candidate in result.candidates:
