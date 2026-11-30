@@ -146,3 +146,9 @@ Favor correctness, traceability, and maintainability over adding features quickl
 
 - On Termux, use the packaged native NumPy through the quality setup script;
   do not enable general system-site-packages access or rebuild NumPy solely for quality checks.
+
+### Shared clipboard diagnostics
+
+- Prefer the installed Forge CI v0.8.0 `forge-clipboard` command for cross-platform diagnostic copying. Do not duplicate clipboard backend detection in scripts.
+- Display actual stdout and stderr, use a temporary file outside the home directory, and preserve the original command exit status independently of clipboard success.
+- For USB-sensitive commands, copy only after the hardware command finishes. Use `termux-clipboard-set` as the Termux fallback when Forge CI is not installed.
