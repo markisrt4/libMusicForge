@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling>=1.25"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "libmusicforge"
@@ -20,26 +20,9 @@ dev = ["pytest>=8"]
 quality = ["ruff>=0.6", "mypy>=1.11", "build>=1.2"]
 quality-termux = ["mypy>=1.11", "build>=1.2"]
 
-[tool.hatch.build.targets.sdist]
-include = [
-    "/src",
-    "/tests",
-    "/docs",
-    "/examples",
-    "/component_test",
-    "/scripts",
-    "/requirements",
-    "/README.md",
-    "/LICENSE*",
-    "/NOTICE*",
-    "/CONTRIBUTING.md",
-    "/pyproject.toml",
-    "/Doxyfile",
-]
-exclude = ["**/__pycache__", "**/*.pyc", "**/.venv*", "**/.env*", "**/*.log"]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/musicforge"]
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["musicforge", "musicforge.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
