@@ -160,7 +160,7 @@ Favor correctness, traceability, and maintainability over adding features quickl
 
 ## Python packaging standard
 
-- Use setuptools with `setuptools.build_meta` and `setuptools>=68` in
+- Use setuptools with `setuptools.build_meta` and `setuptools>=77` in
   `pyproject.toml`. Do not introduce alternative build backends without approval.
 - For libraries using a src layout, use setuptools package discovery scoped to
   the intended package. Preserve source distribution contents with MANIFEST.in.
