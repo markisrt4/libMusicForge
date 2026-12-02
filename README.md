@@ -177,6 +177,12 @@ TCP protocol and Python's standard library. No extra dependencies, graphical
 desktop or playback control are required. This works on Raspberry Pi OS,
 headless Linux, and Termux when MPD is reachable.
 
+If you want to run MPD on the same device, use
+`bash scripts/install-system-deps.sh --mpd` on Debian, Ubuntu, or Termux.
+An existing remote MPD needs no local daemon. The installer also supports
+`--analysis` to install native NumPy on Termux. On Linux, NumPy is supplied
+by the Python `analysis` extra. The base library needs no native packages.
+
 ```bash
 python examples/mpd_now_playing.py
 # Or connect to another MPD host:
