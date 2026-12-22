@@ -83,3 +83,6 @@ Other platforms may use CI for this check. HTML is generated under
 Use `--docstrings` for the coverage audit without Doxygen. Public symbols
 require Doxygen docstrings with `@brief`, declared `@param` entries and
 `@return` for value-returning functions.
+
+After provisioning and pushing the reviewed branch, use `ci/forge open-pr --draft`
+to find an existing pull request or create a draft.
